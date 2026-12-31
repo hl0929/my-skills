@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-label="my-skills: an anime mascot keeping a shelf of skill cards">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="0.55" stop-color="#f7f9ff"/>
+      <stop offset="1" stop-color="#fdeff5"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6779ea"/>
+      <stop offset="1" stop-color="#3f4cb4"/>
+    </linearGradient>
+    <linearGradient id="hairTail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b6cdc"/>
+      <stop offset="1" stop-color="#3542a3"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2a6b"/>
+      <stop offset="0.55" stop-color="#3f5fd0"/>
+      <stop offset="1" stop-color="#8cc4ff"/>
+    </linearGradient>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9eefb"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card"><rect width="960" height="260" rx="14"/></clipPath>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#3b4a86" flood-opacity="0.14"/>
+    </filter>
+    <filter id="soft2" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#35407a" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .mascot { animation: bob 3.6s ease-in-out infinite; }
+      #eyes { animation: blink 4.8s ease-in-out infinite; transform-origin: 190px 147px; }
+      #tailL { animation: swayL 3.4s ease-in-out infinite; transform-origin: 104px 160px; }
+      #tailR { animation: swayR 3.4s ease-in-out infinite; transform-origin: 276px 160px; }
+      #heldCard { animation: tilt 4.2s ease-in-out infinite; transform-origin: 191px 228px; }
+      .card { animation: float 3.8s ease-in-out infinite; }
+      .f2 { animation-delay: .45s; }
+      .f3 { animation-delay: .9s; }
+      .f4 { animation-delay: 1.35s; }
+      .f5 { animation-delay: 1.8s; }
+      .f6 { animation-delay: 2.25s; }
+      .spark { animation: twinkle 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .s2 { animation-delay: .5s; }
+      .s3 { animation-delay: 1s; }
+      .s4 { animation-delay: 1.5s; }
+      .s5 { animation-delay: 2s; }
+      .dash { stroke-dasharray: 6 8; animation: flow 1.6s linear infinite; }
+      #halo { animation: pulse 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .blob { animation: breathe 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .blob2 { animation-delay: -4.5s; }
+
+      @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+      @keyframes blink { 0%,90%,100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } }
+      @keyframes swayL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(5deg); } }
+      @keyframes swayR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+      @keyframes tilt { 0%,100% { transform: rotate(-11deg); } 50% { transform: rotate(-5deg); } }
+      @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+      @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.72); } 50% { opacity: 1; transform: scale(1.1); } }
+      @keyframes flow { to { stroke-dashoffset: -28; } }
+      @keyframes pulse { 0%,100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+      @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <!-- backdrop washes -->
+    <rect width="960" height="260" fill="url(#bg)"/>
+    <circle class="blob" cx="118" cy="36" r="92" fill="#dbe7ff" opacity="0.55"/>
+    <circle class="blob blob2" cx="886" cy="238" r="108" fill="#ffe3ef" opacity="0.6"/>
+    <circle class="blob blob2" cx="470" cy="242" r="72" fill="#e2f2ee" opacity="0.5"/>
+
+    <!-- ============ mascot ============ -->
+    <g class="mascot"><g transform="translate(22,-10) scale(1.04)">
+      <!-- twin tails -->
+      <g id="tailL"><ellipse cx="106" cy="188" rx="24" ry="46" fill="url(#hairTail)" transform="rotate(-10 106 188)"/></g>
+      <g id="tailR"><ellipse cx="274" cy="188" rx="24" ry="46" fill="url(#hairTail)" transform="rotate(10 274 188)"/></g>
+      <path d="M116,168 C104,182 100,206 106,226" stroke="#8f9df5" stroke-width="3" fill="none" opacity="0.55" stroke-linecap="round"/>
+
+      <!-- back hair -->
+      <ellipse cx="190" cy="126" rx="86" ry="82" fill="url(#hair)"/>
+
+      <!-- body / hoodie -->
+      <g filter="url(#soft2)">
+        <path d="M142,258 C142,220 158,202 190,202 C222,202 238,220 238,258 Z" fill="url(#hoodie)"/>
+      </g>
+      <path d="M176,206 Q190,220 204,206" stroke="#c9d4ee" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+      <!-- neck -->
+      <rect x="181" y="190" width="18" height="16" rx="6" fill="#f0c8b4"/>
+
+      <!-- arms -->
+      <path d="M148,240 C136,232 130,220 134,208" stroke="#e4eaf9" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M234,240 C248,232 254,220 250,206" stroke="#e4eaf9" stroke-width="16" fill="none" stroke-linecap="round"/>
+
+      <!-- halo behind held card -->
+      <circle id="halo" cx="191" cy="226" r="46" fill="url(#halo)"/>
+      <!-- held skill card -->
+      <g id="heldCard">
+        <g filter="url(#soft2)">
+          <rect x="164" y="198" width="54" height="62" rx="10" fill="#ffffff" stroke="#cfd9f2" stroke-width="2"/>
+          <rect x="174" y="208" width="32" height="6" rx="3" fill="#2452a6" opacity="0.85"/>
+          <rect x="174" y="220" width="22" height="5" rx="2.5" fill="#086a63" opacity="0.7"/>
+          <rect x="174" y="231" width="32" height="5" rx="2.5" fill="#884921" opacity="0.5"/>
+          <polygon points="174,250 182,238 190,246 198,234 208,250" fill="#2452a6" opacity="0.25"/>
+        </g>
+      </g>
+      <ellipse cx="146" cy="204" rx="10" ry="9" fill="#ffdfcd"/>
+      <ellipse cx="238" cy="201" rx="10" ry="9" fill="#ffdfcd"/>
+
+      <!-- face -->
+      <ellipse cx="190" cy="140" rx="59" ry="57" fill="#ffe7d8"/>
+      <ellipse cx="133" cy="142" rx="8" ry="12" fill="#fbd9c6"/>
+      <ellipse cx="247" cy="142" rx="8" ry="12" fill="#fbd9c6"/>
+
+      <!-- bangs -->
+      <path d="M131,134 C131,84 158,62 190,62 C222,62 249,84 249,134
+               C238,112 222,102 207,124 C199,104 181,104 173,124
+               C158,102 142,112 131,134 Z" fill="url(#hair)"/>
+      <path d="M152,92 C164,78 178,72 190,72" stroke="#9aa7f7" stroke-width="4" fill="none" opacity="0.55" stroke-linecap="round"/>
+
+      <!-- hair clips -->
+      <g transform="rotate(18 236 96)">
+        <rect x="224" y="88" width="24" height="9" rx="4.5" fill="#ffd166"/>
+        <rect x="224" y="100" width="24" height="9" rx="4.5" fill="#ff9db5"/>
+      </g>
+
+      <!-- eyes -->
+      <g id="eyes">
+        <ellipse cx="168" cy="147" rx="12.5" ry="15" fill="url(#iris)"/>
+        <ellipse cx="212" cy="147" rx="12.5" ry="15" fill="url(#iris)"/>
+        <circle cx="164" cy="140" r="4.2" fill="#ffffff"/>
+        <circle cx="170" cy="154" r="2" fill="#ffffff" opacity="0.85"/>
+        <circle cx="208" cy="140" r="4.2" fill="#ffffff"/>
+        <circle cx="214" cy="154" r="2" fill="#ffffff" opacity="0.85"/>
+      </g>
+      <path d="M154,137 Q168,124 182,137" stroke="#2d3260" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+      <path d="M198,137 Q212,124 226,137" stroke="#2d3260" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+
+      <!-- blush -->
+      <ellipse cx="150" cy="166" rx="9.5" ry="5.5" fill="#ffa8bb" opacity="0.7"/>
+      <ellipse cx="230" cy="166" rx="9.5" ry="5.5" fill="#ffa8bb" opacity="0.7"/>
+
+      <!-- mouth -->
+      <path d="M183,170 Q190,178 197,170" stroke="#b96068" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </g></g>
+
+    <!-- ============ skill shelf ============ -->
+    <g>
+      <rect x="372" y="34" width="536" height="192" rx="22" fill="#ffffff" fill-opacity="0.55" stroke="#dbe4f7" stroke-width="2"/>
+      <path d="M372,80 C372,92 380,100 392,100" stroke="#dbe4f7" stroke-width="2" fill="none" opacity="0"/>
+
+      <!-- shelf header tab -->
+      <g transform="translate(398,50)">
+        <rect width="104" height="26" rx="13" fill="#eaf0ff"/>
+        <circle cx="16" cy="13" r="4" fill="#2452a6"/>
+        <text x="28" y="18" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="700" fill="#2452a6" letter-spacing="0.5">skills/</text>
+      </g>
+      <rect x="514" y="60" width="120" height="7" rx="3.5" fill="#e8edf8"/>
+      <rect x="644" y="60" width="58" height="7" rx="3.5" fill="#f0f3fb"/>
+
+      <!-- card row 1 -->
+      <g class="card f1">
+      <g transform="translate(400,88)">
+        <rect width="152" height="64" rx="14" fill="#ffffff" stroke="#d3ddf2" stroke-width="2"/>
+        <rect x="12" y="12" width="40" height="40" rx="11" fill="#e5f5f1"/>
+        <rect x="21" y="19" width="22" height="5" rx="2.5" fill="#086a63"/>
+        <rect x="21" y="29" width="16" height="4.5" rx="2.2" fill="#086a63" opacity="0.6"/>
+        <rect x="21" y="38" width="20" height="4.5" rx="2.2" fill="#086a63" opacity="0.4"/>
+        <rect x="62" y="20" width="66" height="7" rx="3.5" fill="#eef2fb"/>
+        <rect x="62" y="34" width="44" height="6" rx="3" fill="#f1f4fd"/>
+      </g>
+      </g>
+      <g class="card f2">
+      <g transform="translate(566,88)">
+        <rect width="152" height="64" rx="14" fill="#ffffff" stroke="#d3ddf2" stroke-width="2"/>
+        <rect x="12" y="12" width="40" height="40" rx="11" fill="#eaf0ff"/>
+        <rect x="21" y="20" width="15" height="15" rx="4" fill="#2452a6" opacity="0.75"/>
+        <rect x="39" y="20" width="10" height="15" rx="4" fill="#2452a6" opacity="0.4"/>
+        <rect x="21" y="38" width="28" height="6" rx="3" fill="#2452a6" opacity="0.5"/>
+        <rect x="62" y="20" width="58" height="7" rx="3.5" fill="#eef2fb"/>
+        <rect x="62" y="34" width="72" height="6" rx="3" fill="#f1f4fd"/>
+      </g>
+      </g>
+      <g class="card f3">
+      <g transform="translate(732,88)">
+        <rect width="152" height="64" rx="14" fill="#ffffff" stroke="#d3ddf2" stroke-width="2"/>
+        <rect x="12" y="12" width="40" height="40" rx="11" fill="#fcf0e4"/>
+        <circle cx="24" cy="26" r="5" fill="#884921" opacity="0.7"/>
+        <circle cx="40" cy="26" r="5" fill="#884921" opacity="0.4"/>
+        <path d="M23,40 L31,33 L39,40" stroke="#884921" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>
+        <rect x="62" y="20" width="62" height="7" rx="3.5" fill="#eef2fb"/>
+        <rect x="62" y="34" width="40" height="6" rx="3" fill="#f1f4fd"/>
+      </g>
+      </g>
+
+      <!-- card row 2 -->
+      <g class="card f4">
+      <g transform="translate(400,158)">
+        <rect width="152" height="64" rx="14" fill="#ffffff" stroke="#d3ddf2" stroke-width="2"/>
+        <rect x="12" y="12" width="40" height="40" rx="11" fill="#f0eaff"/>
+        <rect x="20" y="32" width="6" height="12" rx="2" fill="#6b46c1" opacity="0.7"/>
+        <rect x="29" y="24" width="6" height="20" rx="2" fill="#6b46c1" opacity="0.55"/>
+        <rect x="38" y="18" width="6" height="26" rx="2" fill="#6b46c1" opacity="0.4"/>
+        <rect x="62" y="20" width="52" height="7" rx="3.5" fill="#eef2fb"/>
+        <rect x="62" y="34" width="66" height="6" rx="3" fill="#f1f4fd"/>
+      </g>
+      </g>
+      <g class="card f5">
+      <g transform="translate(566,158)">
+        <rect width="152" height="64" rx="14" fill="#ffffff" stroke="#d3ddf2" stroke-width="2"/>
+        <rect x="12" y="12" width="40" height="40" rx="11" fill="#ffe9f1"/>
+        <rect x="21" y="20" width="22" height="7" rx="3.5" fill="#b0325c" opacity="0.7"/>
+        <rect x="21" y="31" width="22" height="7" rx="3.5" fill="#b0325c" opacity="0.45"/>
+        <rect x="21" y="42" width="14" height="6" rx="3" fill="#b0325c" opacity="0.3"/>
+        <rect x="62" y="20" width="70" height="7" rx="3.5" fill="#eef2fb"/>
+        <rect x="62" y="34" width="48" height="6" rx="3" fill="#f1f4fd"/>
+      </g>
+      </g>
+      <g class="card f6">
+      <g transform="translate(732,158)">
+        <rect width="152" height="64" rx="14" fill="#ffffff" stroke="#d3ddf2" stroke-width="2"/>
+        <rect x="12" y="12" width="40" height="40" rx="11" fill="#e6f7ec"/>
+        <circle cx="24" cy="24" r="3.6" fill="#2f7d4f" opacity="0.7"/>
+        <circle cx="38" cy="24" r="3.6" fill="#2f7d4f" opacity="0.4"/>
+        <path d="M22,34 H40 M22,41 H32" stroke="#2f7d4f" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+        <rect x="62" y="20" width="56" height="7" rx="3.5" fill="#eef2fb"/>
+        <rect x="62" y="34" width="72" height="6" rx="3" fill="#f1f4fd"/>
+      </g>
+      </g>
+    </g>
+
+    <!-- dashed link: mascot card -> shelf -->
+    <path class="dash" d="M326,176 C344,150 356,132 380,120" stroke="#b9c8ea" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <!-- sparkles -->
+    <g fill="#ffcf5c">
+      <path class="spark" d="M348,54 l4.5,11 11,4.5 -11,4.5 -4.5,11 -4.5,-11 -11,-4.5 11,-4.5 Z"/>
+      <path class="spark s3" d="M906,212 l3.6,9 9,3.6 -9,3.6 -3.6,9 -3.6,-9 -9,-3.6 9,-3.6 Z"/>
+    </g>
+    <g fill="#7aa9ff">
+      <path class="spark s2" d="M330,116 l3,7.5 7.5,3 -7.5,3 -3,7.5 -3,-7.5 -7.5,-3 7.5,-3 Z"/>
+      <path class="spark s4" d="M916,42 l3,7.5 7.5,3 -7.5,3 -3,7.5 -3,-7.5 -7.5,-3 7.5,-3 Z"/>
+    </g>
+    <g>
+      <circle class="spark s5" cx="356" cy="222" r="4.5" fill="#ffb3c9"/>
+      <circle class="spark s2" cx="936" cy="120" r="4" fill="#8fd3c6"/>
+      <circle class="spark s3" cx="452" cy="24" r="3.4" fill="#a8bdf5"/>
+    </g>
+  </g>
+</svg>

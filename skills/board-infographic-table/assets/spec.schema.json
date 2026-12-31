@@ -1,0 +1,309 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "board-infographic-table/spec.schema.json",
+  "title": "board-infographic-table spec",
+  "description": "只描述内容，不描述坐标。所有文案来自实际输入；band 数量、列数、行数由内容决定。支持方案/复盘类（compare/points/headed/stages/metrics/list）与知识/概念类（defs/tree/layers/flow）。",
+  "type": "object",
+  "required": [
+    "bands"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "title": {
+      "type": "object",
+      "description": "标题栏（可整块省略）",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "主标题（标题栏不显示版本号）"
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "竖线右侧副标题（≤2 行）"
+        }
+      },
+      "additionalProperties": true
+    },
+    "note": {
+      "description": "说明带（可省略）：1–2 行；第 1 行普通、第 2 行粗体",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "indexWidth": {
+      "type": "number",
+      "default": 244,
+      "description": "左索引卡宽度"
+    },
+    "aria": {
+      "type": "string",
+      "description": "SVG 的无障碍说明"
+    },
+    "bands": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "description": "横带数组；数量由内容决定（建议 1–6 条）",
+      "items": {
+        "$ref": "#/definitions/band"
+      }
+    }
+  },
+  "definitions": {
+    "band": {
+      "type": "object",
+      "description": "type 可省略，按字段自动推断（items→list；quote/rows.cells→compare；cols 带 badge/title→stages；cols 带 tone→headed；cols 带 lines→points）",
+      "properties": {
+        "index": {
+          "description": "左侧编号；false 或无索引卡时不画索引卡、内容占满整行；省略则按 01、02… 自动编号",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "label": {
+          "description": "索引卡标签：1–3 行，每行 ≤5 字",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "type": {
+          "enum": [
+            "auto",
+            "compare",
+            "points",
+            "headed",
+            "stages",
+            "metrics",
+            "list",
+            "defs",
+            "tree",
+            "layers",
+            "flow"
+          ]
+        },
+        "quote": {
+          "type": "object",
+          "description": "compare 顶部原声条（可省略）",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "cols": {
+          "type": "array",
+          "maxItems": 5,
+          "description": "列定义（2–5 列；元素可为字符串简写为 {head}）",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "head": {
+                    "type": "string"
+                  },
+                  "tone": {
+                    "enum": [
+                      "muted",
+                      "steel",
+                      "accent"
+                    ]
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "badge": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "sub": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  },
+                  "current": {
+                    "type": "boolean"
+                  },
+                  "term": {
+                    "type": "string",
+                    "description": "defs 的术语名"
+                  },
+                  "desc": {
+                    "description": "defs 的释义（字符串或行数组）"
+                  },
+                  "step": {
+                    "type": "string",
+                    "description": "flow 的步骤标签"
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "tree 分支的子项列表（可选）"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          }
+        },
+        "rows": {
+          "type": "array",
+          "description": "compare 的对比行（1–6 行）；也可作 list 的行",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "cells": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "highlight": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          }
+        },
+        "items": {
+          "type": "array",
+          "description": "list 的行（元素可为字符串简写为 {text}）",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "tone": {
+                    "enum": [
+                      "plain",
+                      "muted",
+                      "cream"
+                    ]
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          }
+        },
+        "labelWidth": {
+          "type": "number",
+          "default": 184
+        },
+        "size": {
+          "type": "number"
+        },
+        "underline": {
+          "type": "boolean"
+        },
+        "divider": {
+          "type": "boolean"
+        },
+        "root": {
+          "type": "string",
+          "description": "tree 的根节点文本（可省略，省略则只有分支卡）"
+        },
+        "layers": {
+          "type": "array",
+          "description": "layers 分层带：每层 {label, text|lines, tone}",
+          "items": {
+            "$ref": "#/definitions/row"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "row": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "text": {
+          "description": "字符串或行数组"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tone": {
+          "enum": [
+            "plain",
+            "muted",
+            "cream",
+            "steel",
+            "accent"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

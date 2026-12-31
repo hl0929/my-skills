@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="主题知识地图：三个维度 × 代表条目 × 关键要点 × 跨维度共性，点开看定义、依据与边界。">
+<title>主题知识地图</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:#f2f5f8;color:#172e41;
+  font:15px/1.55 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif;
+  --ink:#255167;--bg:#eaf1f5;
+  padding:0 max(0px,env(safe-area-inset-right)) 0 max(0px,env(safe-area-inset-left));
+}
+button,input{font:inherit}
+main{max-width:1480px;margin:auto;padding:clamp(12px,2vw,32px);container-type:inline-size;container-name:map;min-width:0}
+header,nav,.head div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:18px;flex-wrap:wrap}
+header>div{min-width:0;flex-wrap:wrap}
+label{color:#526879;font-size:13px;font-weight:650;letter-spacing:.05em}
+h1{font-size:clamp(22px,2.25vw,36px);margin:4px 0;overflow-wrap:anywhere}
+small{display:block;font-size:12px;color:#607080;font-weight:450;margin-top:4px}
+button,input{color:inherit;background:white;border:1px solid #dce4e9;border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left;transition:box-shadow .15s,transform .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{box-shadow:0 3px 12px #17395118;transform:translateY(-1px);outline:2px solid var(--ink);outline-offset:-1px}
+@media (hover:hover){button:hover{box-shadow:0 3px 12px #17395118;transform:translateY(-1px);outline:2px solid var(--ink);outline-offset:-1px}}
+button:active{transform:none}
+header button:last-child{color:white;background:#183c50}
+.sheet{background:white;border-radius:18px;box-shadow:0 6px 26px #172e4108;border:1px solid #dce4e9;padding:4px 14px;--cols:3}
+.band{display:grid;grid-template-columns:104px repeat(var(--cols,3),minmax(0,1fr));align-items:stretch}
+.band>*{min-width:0}
+.band+.band{border-top:1px solid #e3e9ec}
+.band label{align-self:center;padding-left:10px;overflow-wrap:anywhere}
+.col{padding:12px;border-left:1px solid #edf1f3;min-width:0}
+.c0{--ink:#086a63;--bg:#e5f5f1}
+.c1{--ink:#2452a6;--bg:#eaf0ff}
+.c2{--ink:#884921;--bg:#fcf0e4}
+.head,.act{width:100%;height:100%;background:var(--bg);border:0;color:var(--ink)}
+.head{font-size:14px;padding:14px 18px}
+.head strong{font-size:23px;line-height:1.1}
+.head b{font-size:13px}
+.head h3{margin:5px 0;font-size:clamp(17px,1.55vw,25px);overflow-wrap:anywhere}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.cases.one{grid-template-columns:1fr}
+.tile{font-size:14px;font-weight:600;padding:11px 12px;min-height:74px;overflow-wrap:anywhere}
+.tile:before,.row:after,.act:before,.more:after,.card:before{content:'›';float:right;color:var(--ink);margin-left:4px;font-weight:bold}
+.more{width:100%;margin-top:6px;font-size:13px;color:var(--ink);padding:6px 10px;border:0}
+.pill{background:var(--bg);border:0;padding:7px 9px;color:var(--ink);font-size:14px;margin:2px 4px 2px 0}
+.pill:after{content:' ＋';font-size:11px}
+.col:has(.shared),.col.span-all{grid-column:2/-1}
+.shared{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:8px;--ink:#345675}
+.shared button{background:#f4f7fa;font-weight:550;color:#294559}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.stat{background:#f4f7f9;border:1px solid #e3e9ec;border-radius:12px;padding:12px 14px;text-align:left;min-width:0}
+.stat b{display:block;font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+.stat small{margin-top:2px}
+.act small{color:var(--ink);font-size:13px}
+.act strong{font-size:16px}
+a{color:#086a63;text-decoration:none;font-weight:600}
+
+/* 侧滑面板：flex 布局（不依赖 calc 固定高度），dv h 适配移动端地址栏 / iframe 视口 */
+dialog{
+  width:min(620px,100%);max-width:100%;padding:0;border:0;color:inherit;
+  position:fixed;inset:0 0 0 auto;margin:0;
+  height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;
+  box-shadow:-8px 0 55px #112c4230;overflow:hidden;
+}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#10293f55}
+dialog nav{padding:12px 22px;border-bottom:1px solid #dee5ed;flex:0 0 auto;gap:8px;flex-wrap:wrap}
+nav button{padding:6px 14px;font-size:14px}
+#content{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:26px 28px calc(76px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere;outline:none}
+body:has(dialog[open]){overflow:hidden}
+h2{margin:6px 0 20px;line-height:1.4;overflow-wrap:anywhere}
+h4{color:#096b63;margin:20px 0 4px}
+p{margin:6px 0 14px;line-height:1.8}
+.row,.card{width:100%;margin:5px 0}
+.card span{display:block;font-size:14px;margin-top:6px}
+em{font-style:normal;color:#64788a;font-size:13px}
+.tree{background:#f4f7f9;border-radius:10px;padding:14px;font-size:14px;overflow-wrap:anywhere}
+.tree p{font-size:12px;color:#587180}
+.tree ol{padding-left:22px}
+.tree li{margin:5px 0}
+.branch{border-left:3px solid #93b5cd;background:white;padding:9px;margin:8px 0}
+.tree b{color:#097166}
+input{width:100%;cursor:text}
+
+/* 触摸设备：可点目标不小于 44px，避免 iOS 输入聚焦缩放 */
+@media (pointer:coarse){
+  .pill{margin:4px 6px 4px 0;min-height:44px;padding:10px 12px}
+  .more{min-height:44px}
+  .row{min-height:44px}
+  nav button{min-height:44px}
+  input{font-size:16px}
+}
+
+/* ---------- 版式断点：容器宽度优先（适合窄 iframe / 侧栏 / 文档组件），再给 @media 兜底 ---------- */
+@container map (max-width:1120px){
+  .band{grid-template-columns:86px repeat(var(--cols,3),minmax(0,1fr))}
+  .col{padding:8px}.sheet{padding:3px}.tile{padding:7px;font-size:13px}
+  .pill{font-size:12px;padding:6px}.pill:after{display:none}
+  .shared button{padding:9px}.head{padding:11px}
+  .cases{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+}
+@container map (max-width:840px){
+  .band{grid-template-columns:1fr}
+  .band label,.col:has(.shared),.col.span-all{grid-column:1/-1}
+  .band label{padding:11px 6px 0}
+  .col{border-left:0;border-top:1px solid #edf1f3}
+  .band:first-child .col:first-of-type{border-top:0}
+  .head h3{font-size:17px}.tile{min-height:62px}.col{padding:5px}
+  .head strong{font-size:17px}.head div{flex-wrap:wrap}
+  .act{padding:8px}.act strong{font-size:14px}
+  .cases{grid-template-columns:1fr}
+  .shared{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+}
+@container map (max-width:550px){
+  .head,.act,.tile,.more,.shared button{font-size:12px;padding:6px}
+  .head h3{font-size:15px}.tile small{font-size:10px}.tile{min-height:92px}
+  .pill{width:100%;text-align:center;margin:3px 0}
+  .col{padding:3px}.act small{font-size:11px}.head b{font-size:11px}
+  .cases{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .shared{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
+}
+@supports not (container-type:inline-size){
+  @media(max-width:1120px){
+    .band{grid-template-columns:86px repeat(var(--cols,3),minmax(0,1fr))}
+    .col{padding:8px}.sheet{padding:3px}.tile{padding:7px;font-size:13px}
+    .pill{font-size:12px;padding:6px}.pill:after{display:none}
+    .shared button{padding:9px}.head{padding:11px}
+    .cases{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  }
+  @media(max-width:840px){
+    .band{grid-template-columns:1fr}
+    .band label,.col:has(.shared),.col.span-all{grid-column:1/-1}
+    .band label{padding:11px 6px 0}
+    .col{border-left:0;border-top:1px solid #edf1f3}
+    .head h3{font-size:17px}.tile{min-height:62px}.col{padding:5px}
+    .head strong{font-size:17px}.head div{flex-wrap:wrap}
+    .act{padding:8px}.act strong{font-size:14px}
+    .cases{grid-template-columns:1fr}
+    .shared{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  }
+  @media(max-width:550px){
+    .head,.act,.tile,.more,.shared button{font-size:12px;padding:6px}
+    .head h3{font-size:15px}.tile small{font-size:10px}.tile{min-height:92px}
+    .pill{width:100%;text-align:center;margin:3px 0}
+    .col{padding:3px}.act small{font-size:11px}.head b{font-size:11px}
+    .cases{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
+    .shared{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
+  }
+}
+
+/* ---------- 视口级微调（媒体查询作用于视口：手机 / 平板 / 笔记本 / 桌面 / 矮 iframe） ---------- */
+/* 手机：面板全屏、去圆角阴影、内边距收紧 */
+@media (max-width:640px){
+  main{padding:9px;padding-left:max(9px,env(safe-area-inset-left));padding-right:max(9px,env(safe-area-inset-right))}
+  .sheet{border-radius:14px;padding:3px 8px}
+  dialog{width:100%;box-shadow:none;border-radius:0}
+  dialog nav{padding:10px 12px}
+  #content{padding:18px 14px calc(64px + env(safe-area-inset-bottom,0px))}
+  h2{font-size:20px;margin:4px 0 14px}
+  p{line-height:1.75}
+  .tree{padding:11px}
+}
+/* 矮视口：宽而矮的 iframe / 分屏（如 420px 高）——压缩上下留白，让首屏看到主体 */
+@media (max-height:520px){
+  header{margin-bottom:10px}
+  h1{font-size:20px;margin:2px 0}
+  dialog nav{padding:8px 14px}
+  #content{padding-top:16px;padding-bottom:40px}
+  h4{margin:14px 0 4px}
+}
+/* 大屏：放宽留白与内容密度上限 */
+@media (min-width:1600px){
+  main{max-width:1560px;padding:36px 40px}
+  h1{font-size:38px}
+  .tile{padding:13px 14px;min-height:82px}
+}
+/* 减少动效偏好 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <label>主题范围</label>
+      <h1>主题知识地图</h1>
+      点击维度、条目或要点，右侧展开定义、结构与边界
+    </div>
+    <div>
+      <button data-key="all">搜索 8 条 ⌕</button>
+    </div>
+  </header>
+
+  <!-- 版式可调：.sheet 上的 --cols 决定列数（2/3/4/5），增删 .band 决定段数；详见 references/layout-recipes.md -->
+  <div class="sheet">
+    <!-- 可选段 0 · 数字带（有关键数字时加；每个数字必须能点开看依据） -->
+    <div class="band">
+      <label>概览</label>
+      <div class="col c0 span-all">
+        <div class="stats">
+          <button data-key="all" class="stat"><b>8</b><small>条目总数 · 去重后</small></button>
+          <button data-key="g0" class="stat"><b>50.0%</b><small>维度甲占比 · 最高</small></button>
+          <button data-key="all" class="stat"><b>12</b><small>关键要点 · 含跨维度</small></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 段 1 · 维度总览（列数 = 维度数） -->
+    <div class="band">
+      <label>维度</label>
+      <div class="col c0">
+        <button data-key="g0" class="head act">
+          <div><b>01　/　4 条</b><strong>50.0%</strong></div>
+          <h3>维度甲 ↗</h3><small>一句白话结论：这一类在解决什么问题。</small>
+        </button>
+      </div>
+      <div class="col c1">
+        <button data-key="g1" class="head act">
+          <div><b>02　/　2 条</b><strong>25.0%</strong></div>
+          <h3>维度乙 ↗</h3><small>一句白话结论。</small>
+        </button>
+      </div>
+      <div class="col c2">
+        <button data-key="g2" class="head act">
+          <div><b>03　/　2 条</b><strong>25.0%</strong></div>
+          <h3>维度丙 ↗</h3><small>一句白话结论。</small>
+        </button>
+      </div>
+    </div>
+
+    <!-- 段 2 · 代表条目 -->
+    <div class="band">
+      <label>代表条目</label>
+      <div class="col c0">
+        <div class="cases">
+          <button data-key="s0" class="tile">条目 A01<small>序号 #1　标签 X</small></button>
+          <button data-key="s1" class="tile">条目 A02<small>序号 #2</small></button>
+          <button data-key="s2" class="tile">条目 A03<small>序号 #3</small></button>
+          <button data-key="s3" class="tile">条目 A04<small>序号 #4</small></button>
+        </div>
+        <button data-key="g0" class="more">全部 4 条 · 按主题查看</button>
+      </div>
+      <div class="col c1">
+        <div class="cases one">
+          <button data-key="s4" class="tile">条目 B01<small>序号 #5</small></button>
+          <button data-key="s5" class="tile">条目 B02<small>序号 #6</small></button>
+        </div>
+        <button data-key="g1" class="more">全部 2 条 · 按主题查看</button>
+      </div>
+      <div class="col c2">
+        <div class="cases one">
+          <button data-key="s6" class="tile">条目 C01<small>序号 #7</small></button>
+          <button data-key="s7" class="tile">条目 C02<small>序号 #8</small></button>
+        </div>
+        <button data-key="g2" class="more">全部 2 条 · 按主题查看</button>
+      </div>
+    </div>
+
+    <!-- 段 3 · 关键词要点（胶囊） -->
+    <div class="band">
+      <label>关键要点</label>
+      <div class="col c0">
+        <button data-key="r0" class="pill">要点一</button>
+        <button data-key="r1" class="pill">要点二</button>
+        <button data-key="r2" class="pill">要点三</button>
+      </div>
+      <div class="col c1">
+        <button data-key="r3" class="pill">要点四</button>
+        <button data-key="r4" class="pill">要点五</button>
+      </div>
+      <div class="col c2">
+        <button data-key="r5" class="pill">要点六</button>
+        <button data-key="r6" class="pill">要点七</button>
+      </div>
+    </div>
+
+    <!-- 段 4 · 跨维度共性（占后两列） -->
+    <div class="band">
+      <label>跨维度共性</label>
+      <div class="col c0">
+        <div class="shared">
+          <button data-key="r7" class="row">共性一</button>
+          <button data-key="r8" class="row">共性二</button>
+          <button data-key="r9" class="row">共性三</button>
+          <button data-key="r10" class="row">共性四</button>
+          <button data-key="r11" class="row">共性五</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<dialog id="panel" aria-label="详情">
+  <nav><button id="prev">← 上一级</button><button id="exit">回到地图　×</button></nav>
+  <div id="content" tabindex="-1"></div>
+</dialog>
+
+<script>
+/* pages：key → 可直接 innerHTML 的 HTML 片段字符串（详情里可继续放 data-key，实现递归下钻） */
+const pages = {
+  /* ---------- 条目：五段式详情（定义 / 结构 / 依据 / 边界 / 相关） ---------- */
+  "s0": "<label>维度甲　/　子主题</label><h2>条目 A01</h2>"
+      + "<p><b>一句话定义</b>：它是什么，以及为什么值得被列进这张地图。</p>"
+      + "<h4>关键结构</h4><div class=\"tree\"><small>序号 #1　标签 X　来源：占位</small>"
+      + "<p>前提或触发条件：</p><ol><li>要点一</li>"
+      + "<li><div class=\"branch\"><b>判断 · </b>(条件 A 或 条件 B)<ol><li>子要点一</li><li>子要点二</li></ol></div></li></ol></div>"
+      + "<h4>依据 / 数据</h4><p>可核查的数字、来源与样本量；没有就写「暂无公开数据」。</p>"
+      + "<h4>边界与常见误解</h4><p>什么情况下结论不成立、容易混淆的地方、还缺什么证据。</p>"
+      + "<small>仅描述机制，不代表实际效果；未覆盖的情形尚待观察。</small>"
+      + "<h4>相关</h4><button data-key=\"s1\" class=\"row\">条目 A02 <em>同维度</em></button>"
+      + "<button data-key=\"c0\" class=\"row\">子主题 · 甲 <em>2</em></button>",
+  "s1": "<label>维度甲</label><h2>条目 A02</h2><p><b>一句话定义</b>：占位。</p><h4>边界与常见误解</h4><p>占位。</p><button data-key=\"c0\" class=\"row\">子主题 · 甲 <em>2</em></button>",
+  "s2": "<label>维度甲</label><h2>条目 A03</h2><p><b>一句话定义</b>：占位。</p>",
+  "s3": "<label>维度甲</label><h2>条目 A04</h2><p><b>一句话定义</b>：占位。</p>",
+  "s4": "<label>维度乙</label><h2>条目 B01</h2><p><b>一句话定义</b>：占位。</p>",
+  "s5": "<label>维度乙</label><h2>条目 B02</h2><p><b>一句话定义</b>：占位。</p>",
+  "s6": "<label>维度丙</label><h2>条目 C01</h2><p><b>一句话定义</b>：占位。</p>",
+  "s7": "<label>维度丙</label><h2>条目 C02</h2><p><b>一句话定义</b>：占位。</p>",
+
+  /* ---------- 中间分组（可选：某维度条目 > 6 时使用） ---------- */
+  "c0": "<label>维度甲　/　子主题</label><h2>子主题 · 甲</h2><p>这一组的共同点，以及为什么归到一起。</p>"
+      + "<button data-key=\"s0\" class=\"row\">条目 A01 <em>1</em></button>"
+      + "<button data-key=\"s1\" class=\"row\">条目 A02 <em>2</em></button>",
+
+  /* ---------- 维度页（g0/g1/g2） ---------- */
+  "g0": "<label>维度 01</label><h2>维度甲</h2><p><b>4 条 · 50.0%</b>　一句白话结论：这一类在解决什么问题。</p>"
+      + "<h4>判定边界</h4><p>什么内容能归进来、什么不能——互斥规则写在这里。</p>"
+      + "<div class=\"tree\"><b>分布</b><ol><li>子主题 · 甲：2 条，特点……</li><li>子主题 · 乙：2 条，特点……</li></ol></div>"
+      + "<h4>按主题查看</h4>"
+      + "<button data-key=\"c0\" class=\"row\">子主题 · 甲 <em>2</em></button>"
+      + "<button data-key=\"s0\" class=\"row\">条目 A01 <em>1</em></button>"
+      + "<button data-key=\"s1\" class=\"row\">条目 A02 <em>2</em></button>",
+  "g1": "<label>维度 02</label><h2>维度乙</h2><p><b>2 条 · 25.0%</b>　一句白话结论。</p>"
+      + "<button data-key=\"s4\" class=\"row\">条目 B01 <em>1</em></button>"
+      + "<button data-key=\"s5\" class=\"row\">条目 B02 <em>2</em></button>",
+  "g2": "<label>维度 03</label><h2>维度丙</h2><p><b>2 条 · 25.0%</b>　一句白话结论。</p>"
+      + "<button data-key=\"s6\" class=\"row\">条目 C01 <em>1</em></button>"
+      + "<button data-key=\"s7\" class=\"row\">条目 C02 <em>2</em></button>",
+
+  /* ---------- 要点页（r#） ---------- */
+  "r0": "<label>关键要点</label><h2>要点一</h2><p>这条要点在说什么、怎么判断是否满足。</p>"
+      + "<h4>命中条目</h4><button data-key=\"s0\" class=\"row\">条目 A01 <em>1</em></button>",
+  "r1": "<label>关键要点</label><h2>要点二</h2><p>占位。</p>",
+  "r2": "<label>关键要点</label><h2>要点三</h2><p>占位。</p>",
+  "r3": "<label>关键要点</label><h2>要点四</h2><p>占位。</p>",
+  "r4": "<label>关键要点</label><h2>要点五</h2><p>占位。</p>",
+  "r5": "<label>关键要点</label><h2>要点六</h2><p>占位。</p>",
+  "r6": "<label>关键要点</label><h2>要点七</h2><p>占位。</p>",
+  "r7": "<label>跨维度共性</label><h2>共性一</h2><p>多个维度反复出现的规律；写法用「动作 + 目的」，不写口号。</p>",
+  "r8": "<label>跨维度共性</label><h2>共性二</h2><p>占位。</p>",
+  "r9": "<label>跨维度共性</label><h2>共性三</h2><p>占位。</p>",
+  "r10": "<label>跨维度共性</label><h2>共性四</h2><p>占位。</p>",
+  "r11": "<label>跨维度共性</label><h2>共性五</h2><p>占位。</p>",
+
+  /* ---------- 全量搜索页（all） ---------- */
+  "all": "<label>全量</label><h2>全部条目</h2>"
+      + "<p><input type=\"search\" placeholder=\"输入关键词筛选（可搜详情全文）\" aria-label=\"搜索条目\"></p>"
+      + "<p><em id=\"amount\"></em></p>"
+      + "<button data-key=\"s0\" class=\"card\"><strong>条目 A01</strong><small>维度甲 · 序号 #1</small><span>一句话说明。</span></button>"
+      + "<button data-key=\"s1\" class=\"card\"><strong>条目 A02</strong><small>维度甲 · 序号 #2</small><span>一句话说明。</span></button>"
+      + "<button data-key=\"s2\" class=\"card\"><strong>条目 A03</strong><small>维度甲 · 序号 #3</small><span>一句话说明。</span></button>"
+      + "<button data-key=\"s3\" class=\"card\"><strong>条目 A04</strong><small>维度甲 · 序号 #4</small><span>一句话说明。</span></button>"
+      + "<button data-key=\"s4\" class=\"card\"><strong>条目 B01</strong><small>维度乙 · 序号 #5</small><span>一句话说明。</span></button>"
+      + "<button data-key=\"s5\" class=\"card\"><strong>条目 B02</strong><small>维度乙 · 序号 #6</small><span>一句话说明。</span></button>"
+      + "<button data-key=\"s6\" class=\"card\"><strong>条目 C01</strong><small>维度丙 · 序号 #7</small><span>一句话说明。</span></button>"
+      + "<button data-key=\"s7\" class=\"card\"><strong>条目 C02</strong><small>维度丙 · 序号 #8</small><span>一句话说明。</span></button>"
+};
+
+const get = id => document.getElementById(id), panel = get('panel'), area = get('content'), stack = [];
+
+function filterList(q){
+  let n = 0;
+  for (const el of area.querySelectorAll('.card')) {
+    el.hidden = !(el.textContent + pages[el.dataset.key]).toLowerCase().includes(q.trim().toLowerCase());
+    if (!el.hidden) n++;
+  }
+  const amount = get('amount');
+  if (amount) amount.textContent = n ? n + ' 条' : '没有匹配项，请换一个关键词';
+}
+
+function draw(){
+  const d = stack[stack.length - 1];
+  area.innerHTML = pages[d.key];
+  get('prev').textContent = stack.length > 1 ? '← 上一级' : '← 总览';
+  if (!panel.open) panel.showModal();
+  const inp = area.querySelector('input');
+  if (inp) {                       // 列表页：接上搜索 + 初始化计数
+    if (d.q) inp.value = d.q;
+    inp.addEventListener('input', () => filterList(inp.value));
+    filterList(inp.value || '');
+  }
+  area.focus({preventScroll:true});
+  area.scrollTop = d.y;
+  if (inp && !d.q) inp.focus();
+}
+
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-key]');
+  if (!el) return;
+  if (stack.length) {
+    const d = stack[stack.length - 1];
+    d.y = area.scrollTop;
+    d.q = area.querySelector('input') ? area.querySelector('input').value : undefined;
+  }
+  stack.push({key: el.dataset.key, y: 0});
+  draw();
+});
+
+function closePanel(){ stack.length = 0; panel.close(); }
+get('exit').onclick = closePanel;
+get('prev').onclick = () => { stack.pop(); stack.length ? draw() : closePanel(); };
+panel.oncancel = ev => { ev.preventDefault(); closePanel(); };
+panel.onclick = ev => { if (ev.target === panel && ev.clientX < panel.getBoundingClientRect().left) closePanel(); };
+</script>
+</body>
+</html>
