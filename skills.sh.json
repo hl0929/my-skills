@@ -1,0 +1,14 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Visualization",
+      "description": "Turn content or a topic into a single-file visual: a board-style SVG infographic or an interactive HTML knowledge map.",
+      "skills": [
+        "board-infographic-table",
+        "interactive-knowledge-map"
+      ]
+    }
+  ]
+}
