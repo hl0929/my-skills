@@ -12,13 +12,6 @@ git clone https://github.com/hl0929/my-skills.git
 cp -r my-skills/skills/<skill-name> ~/.agents/skills/   # 也可以是 ~/.claude/skills/，看你用的 Agent
 ```
 
-装好后直接描述需求就会自动触发，比如「把这个主题画成一张知识地图」、「把这些内容画成一页纸的画板风图表」；也可以直接点名对应的 skill。
-
-| Skill | 额外依赖 |
-|---|---|
-| `board-infographic-table` | Python 3（仅标准库） |
-| `interactive-knowledge-map` | 无，产物是单文件 HTML，浏览器双击即开 |
-
 ## Skills
 
 | Skill | 产出物 | 适合做什么 | 不适合做什么 |
