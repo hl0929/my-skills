@@ -1,7 +1,6 @@
 <div align="center">
   <img src="assets/banner.svg" alt="my-skills: an anime mascot keeping a shelf of skill cards" width="100%">
   <h1>my-skills</h1>
-  <p>个人 Agent Skill 收藏库：一个 skill 一个目录，把内容变成一张图。</p>
 </div>
 
 ## 安装与使用
